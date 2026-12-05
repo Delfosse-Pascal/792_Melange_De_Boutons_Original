@@ -1,0 +1,129 @@
+﻿
+<DOCTYPE html>
+<html lang="fr">
+<head>
+  <title>Le site de Pascal Delfosse - Inventaire des tiroirs</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+  <link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+  <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js"></script>
+  <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+  <nav class="social-menu">
+    <ul>
+      <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank">Pinterest</a></li>
+      <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank">Flickr</a></li>
+      <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank">Tumblr</a></li>
+      <li><a href="https://x.com/PascalDelfossee" target="_blank">X</a></li>
+      
+      <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank">YouTube</a></li>
+    </ul>
+  </nav>
+  <header></header>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial, sans-serif; background:#fefefe; text-align:center; }
+    h1 { color:#333; }
+    ul { list-style:none; padding:0; }
+    li { margin:6px 0; }
+    a { text-decoration:none; color:#0066cc; font-weight:bold; }
+    a:hover { color:#004499; }
+  </style>
+</head>
+	<p>&nbsp;</p>
+	<p>&nbsp;</p>
+<body>
+  <main>
+  </main>
+  <table border="3" width="100%" cellpadding="2" bordercolorlight="#FF0000" bordercolordark="#FFFF00">
+	<tr>
+		<td align="center">
+  <ul>
+    <li><a href="396_Melange_De_Boutons_Original_A.html">396_Melange_De_Boutons_Original_A</a></li>
+  </ul>
+		<p>&nbsp;</p>
+		<ul>
+    <li><a href="396_Melange_De_Boutons_Original_A.html">
+	<img border="0" src="1.jpg" width="800" height="373"></a> </li>
+  </ul>
+  		<p>&nbsp;</td>
+		<td align="center">
+  <main>
+  <ul>
+    <li><a href="396_Melange_De_Boutons_Original_B.html">396_Melange_De_Boutons_Original_B</a></li>
+	<li></li>
+	<li></li>
+	<li><a href="396_Melange_De_Boutons_Original_B.html">
+	<img border="0" src="2.jpg" width="800" height="376"></a></li>
+  </ul>
+  </main>
+  		<p>&nbsp;</td>
+	</tr>
+	</table>
+<script>
+    function getRandomPastelColor() {
+        const r = Math.floor(Math.random() * 96 + 160); // 160-255 (pastels plus doux)
+        const g = Math.floor(Math.random() * 96 + 160);
+        const b = Math.floor(Math.random() * 96 + 160);
+        return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function applyColorTransition(element, newColor) {
+        element.style.transition = 'background-color 5s linear, color 5s linear';
+        element.style.backgroundColor = newColor;
+        
+        if(element === document.body) {
+            element.style.color = getTextColor(newColor);
+        }
+    }
+
+    function getTextColor(bgColor) {
+        const rgb = bgColor.match(/\d+/g);
+        const brightness = (rgb[0] * 299 + rgb[1] * 587 + rgb[2] * 114) / 1000;
+        return brightness > 150 ? 'rgba(20, 20, 20, 0.9)' : 'rgba(255, 255, 255, 0.95)';
+    }
+
+    function changeColors() {
+        // Transition douce du fond
+        applyColorTransition(document.body, getRandomPastelColor());
+        
+        // Transition des cellules avec décalage
+        const cells = document.querySelectorAll('td');
+        let delay = 0;
+        
+        cells.forEach(cell => {
+            setTimeout(() => {
+                applyColorTransition(cell, getRandomPastelColor());
+            }, delay);
+            delay += 200; // Décalage de 200ms entre chaque cellule
+        });
+    }
+
+    // Démarrer le cycle (toutes les 15 secondes)
+    changeColors();
+    setInterval(changeColors, 2000);
+
+    // Style initial
+    document.head.insertAdjacentHTML('beforeend', `
+        <style>
+            body, td {
+                transition: background-color 3s linear, color 3s linear !important;
+            }
+            body {
+                background-color: ${getRandomPastelColor()};
+                color: ${getTextColor(document.body.style.backgroundColor)};
+            }
+            td {
+                background-color: ${getRandomPastelColor()};
+            }
+        </style>
+    `);
+</script>
+   
+   
+   
+</body>
+</html>
